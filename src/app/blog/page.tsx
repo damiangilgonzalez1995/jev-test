@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RaceAnimation } from "@/components/RaceAnimation";
+import { PassAnimation } from "@/components/PassAnimation";
 
 export const metadata: Metadata = {
   title: "Cómo funciona Jev",
@@ -468,6 +469,14 @@ export default function BlogPage() {
           puntuación para cada opción y normalizarla en probabilidades. Y eso se puede hacer para todas las opciones y todas las
           preguntas a la vez, igual que un clasificador de imágenes da la probabilidad de sus 1000 clases en una sola pasada.
         </p>
+        <p>
+          Míralo en movimiento. Las dos fases que usan los ingenieros son el <strong className="text-fg">prefill</strong> (leer
+          todo el texto de golpe) y el <strong className="text-fg">decode</strong> (escribir la respuesta token a token). Un LLM
+          necesita las dos; Jev se queda solo con la primera.
+        </p>
+        <Figure caption="Cada columna es una palabra y cada franja una capa del modelo. Las celdas coloreadas son la memoria (caché KV) que queda tras leer cada palabra; los arcos, la atención consultando esa memoria. La parte de Jev tras el prefill es una hipótesis razonable, no arquitectura publicada.">
+          <PassAnimation />
+        </Figure>
         <Figure caption="Izquierda: un LLM repite el pase completo del modelo por cada token. Derecha (hipótesis): un único pase y una salida por pregunta que reparte la probabilidad entre las opciones cerradas.">
           <ForwardPasses />
         </Figure>
